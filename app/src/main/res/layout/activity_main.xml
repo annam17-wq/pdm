@@ -1,58 +1,63 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
     tools:context=".MainActivity">
 
-    <TextView
-        android:id="@+id/textView"
-        android:layout_width="wrap_content"
+    <!-- Peso em kg -->
+    <EditText
+        android:id="@+id/edPeso"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="-"
-        android:textSize="75px"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:layout_margin="16dp"
+        android:hint="Peso (kg)"
+        android:inputType="numberDecimal" />
+
+    <!-- Altura em metros -->
+    <EditText
+        android:id="@+id/edAltura"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:hint="Altura (m)"
+        android:inputType="numberDecimal" />
 
     <Button
-        android:id="@+id/ButtonSortear"
-        android:layout_width="wrap_content"
+        android:id="@+id/btnCalcular"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Clique Aqui"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textView" />
+        android:layout_margin="16dp"
+        android:text="Calcular" />
 
-    <EditText
-        android:id="@+id/edMin"
-        android:layout_width="wrap_content"
+    <!-- Valor do IMC -->
+    <TextView
+        android:id="@+id/tvIMC"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:ems="10"
-        android:hint="0"
-        android:inputType="number"
-        android:textAlignment="center"
-        app:layout_constraintBottom_toTopOf="@+id/textView"
-        app:layout_constraintEnd_toStartOf="@+id/edMax"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:gravity="center"
+        android:textSize="24sp" />
 
-    <EditText
-        android:id="@+id/edMax"
-        android:layout_width="wrap_content"
+    <!-- Classificação do IMC -->
+    <TextView
+        android:id="@+id/tvClassificacao"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:ems="10"
-        android:hint="100"
-        android:inputType="number"
-        android:textAlignment="center"
-        app:layout_constraintBottom_toBottomOf="@+id/edMin"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toEndOf="@+id/edMin" />
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:textSize="20sp" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <!-- Imagem correspondente à classificação -->
+    <ImageView
+        android:id="@+id/imgClassificacao"
+        android:layout_width="match_parent"
+        android:layout_height="300dp"
+        android:layout_margin="16dp"
+        android:contentDescription="Imagem da classificação do IMC"
+        android:scaleType="fitCenter"
+        android:src="@drawable/perfil" />
+
+</LinearLayout>
